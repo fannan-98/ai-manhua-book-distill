@@ -1,10 +1,10 @@
 ---
 name: ai-manhua-book-distill
-version: 1.3.7
+version: 1.3.8
 updated: 2027-01-01
 description: 按每日巡检、书目蒸馏、短剧生产、Skill 进化四大模块运行；合法检索并完整保留 AI 漫剧/AIGC 动画资料、平台合规、第三方视频账号蒸馏、工具实测与营销核验，支持多 Agent 并行补抓、逐号证据合并、制作包落盘、CSV/JSON 结构校验、缺口合并、旧稿恢复、即梦本地 Agent 操作剪映粗剪、Muse Network/Shared Spaces 与多账号任务队列协作、GitHub Muse 生视频 Skill/第三方 API 核验和进度口径审计，维护 Obsidian 知识库、来源清单、缺口报告、短剧生产台账、测试集和可复跑校验脚本。
 author: 樊楠（个人知识库）
-license: CC BY-NC-SA 4.0（仅指本 Skill 的原创方法、模板与脚本；被引用的第三方图书/网页内容版权归原权利人）
+license: CC BY-NC-SA 4.0（仅指本 Skill 原创方法、模板与脚本；references/13 中照录/翻译的第三方段落保留上游 MIT 许可；被引用的图书/网页内容版权归原权利人）
 tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-compliance, git]
 ---
 
@@ -14,7 +14,7 @@ tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-co
 
 四大模块的总控、交接物、状态机、短剧确认门、断点续跑、盲评和回滚规则见 `references/10-four-modules.md`。
 
-用户已确认以下四类开源机制可用：`darwin-skill` 的评估/实跑/盲评/保留回滚/人类确认，`shuohao-skills` 的剧本分镜提示词拆分/节拍对账/生成批次，`drama-skills` 的确认码/参数指纹/任务 ID/断点续跑/审核处理，`awesome-short-drama-skills` 的分类索引/许可证标注/人工核对与未实测区分。只借鉴机制，不复制第三方代码、提示词、脚本、示例或数据。
+以下四类开源机制经此前评审采纳为方法论参考（仅限流程、字段与检查点设计借鉴，**不构成对外部写操作、账号授权、代码复制或仓库推送的永久授权**）：`darwin-skill` 的评估/实跑/盲评/保留回滚/人类确认，`shuohao-skills` 的剧本分镜提示词拆分/节拍对账/生成批次，`drama-skills` 的确认码/参数指纹/任务 ID/断点续跑/审核处理，`awesome-short-drama-skills` 的分类索引/许可证标注/人工核对与未实测区分。上述四类仓库只借鉴机制，不复制第三方代码、提示词、脚本、示例或数据；另需注意，`references/13-github-muse-video-skills.md` 第 1.1、1.2 节中确有照录或翻译自 `useapi/muse-api` 与 `sherazkhanbaloch/muse-ai-animation-skills` 的内容，相关段落独立遵循各自 **MIT License** 并已附完整版权与许可声明（见根目录 `LICENSE` 及 `references/13` 第 6 节）。
 
 > 最高优先级：**版权与访问边界高于一切效率目标。** 任何时候都不得抓取、下载、传播盗版书、付费电子书、付费章节或侵权全文，不得绕过付费墙、登录墙、DRM 或版权保护。无法合法取得的内容，只保留元数据、公开目录、官方试读范围、来源与"待获取"状态，**严禁编造正文、目录、ISBN、页数、定价、分成比例或案号**。
 
@@ -36,7 +36,7 @@ tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-co
 
 ## 2. 不可逾越的红线
 
-1. **只取合法公开内容**：出版社/作者/官方账号的公开简介、目录、样章、配套资源；公共图书馆馆藏目录；正规书店公开元数据；政府/法院/平台官方规则页；开放获取（OA）、CC 授权、公有领域、作者明确免费发布或已授权转载的内容。
+1. **只取合法公开内容**：出版社/作者/官方账号的公开简介、目录、样章、配套资源；公共图书馆馆藏目录；正规书店公开元数据；政府/法院/平台官方规则页；开放获取（OA）、CC 授权、公有领域、作者明确免费发布或经著作权人当次明确授权转载的内容。
 2. **禁止来源**：盗版电子书站、网盘合集、破解/破解版、付费墙绕过、爬虫对抗、需要付费或登录才能看的正文、未授权的内部文档全文。
 3. **不编造**：ISBN、作者、出版社、出版年月、页数、定价、目录层级、试读正文、分成比例、案号、判决日期、数据口径，必须来自实际访问到的页面；查不到写"未检索到/未获取"。
 4. **不泄露**：手机号、身份证、银行卡、邮箱、账号 ID、API Key、Token、私人合同与未公开剧本，不进入公开 Git 仓库；内部租户链接脱敏。
@@ -67,7 +67,7 @@ tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-co
 
 当用户要求“Muse 无限画布/多个号一起完成一集”时，按 `references/12-muse-network-multi-account-canvas.md` 执行：先区分 Meta Muse Network/Shared Spaces、第三方 Muse 思维画布、短剧节点画布和 GitHub/邮件/文件任务队列，不得把“多账号实时同画布生成整集”写成已验证官方能力。主控负责剧本、资产、分镜、任务台账、版本哈希、费用、审核和合并；执行账号只领取明确任务并回传产物、供应商任务 ID、费用和错误。共享空间或互联权限默认最小化，付费、发布、删除、覆盖、外发、账号授权、合同和收益结算仍需人工确认。
 
-当用户询问 GitHub 上是否有 Muse 生视频 Skill、第三方 Muse API、Muse 动画/短剧角色 Skill 或可接入多账号生产的工具时，按 `references/13-github-muse-video-skills.md` 执行：逐仓库记录 LICENSE、已读文件、访问日期、证据等级、实际能力、接口/额度状态、账号与版权风险、未实测项和来源 URL。用户已要求删除 Meta 官方模型 API 按秒计费、useapi.net 固定订阅费及相关 Muse 套餐/消耗价格数字；本 Skill 不固化这些价格，需要时只提示以官方后台、订阅合同和实时文档为准。`useapi/muse-api` 是第三方 REST/MCP 调用用户已绑定 Muse 订阅的实现，不是 Meta 官方 API；`sherazkhanbaloch/muse-ai-animation-skills` 是导演、编剧、视觉开发、分镜、动画、声音、剪辑等角色流程，不是自动生成器。不得把第三方 Cookie、Token、账号绑定、付费、发布、删除或外发操作写成可自动执行；真实调用前必须取得用户明确授权并重新核验最新文档。
+当用户询问 GitHub 上是否有 Muse 生视频 Skill、第三方 Muse API、Muse 动画/短剧角色 Skill 或可接入多账号生产的工具时，按 `references/13-github-muse-video-skills.md` 执行：逐仓库记录 LICENSE、已读文件、访问日期、证据等级、实际能力、接口/额度状态、账号与版权风险、未实测项和来源 URL。按既有脱敏要求，本 Skill 不固化 Meta 官方模型 API 按秒计费、第三方接口固定订阅费及相关套餐/消耗价格数字；需要时只提示以官方后台、订阅合同和实时文档为准。`useapi/muse-api` 是第三方 REST/MCP 调用用户绑定 Muse 订阅的实现，不是 Meta 官方 API；`sherazkhanbaloch/muse-ai-animation-skills` 是导演、编剧、视觉开发、分镜、动画、声音、剪辑等角色流程，不是自动生成器。不得把第三方 Cookie、Token、账号绑定、付费、发布、删除或外发操作写成可自动执行；真实调用前必须取得用户当次明确授权并重新核验最新文档。
 
 ### 模块四：Skill 进化
 
@@ -112,7 +112,7 @@ tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-co
 
 1. 配置本地 `user.name/user.email`（仅本仓库），`.gitignore` 排除临时文件、Obsidian 个人状态、`private/`、内部材料原件。
 2. `git init`、`git add`、`git commit`（提交信息说明范围与缺口）。
-3. GitHub 公开仓库：先通过已授权的 GitHub 连接器 `get_me` 确认身份；创建仓库属于外部写操作，需用户明确授权（用户已在任务中确认"新建公开仓库"）。创建后用 `push_files` 或本地 `git remote` 推送；**不得在日志/回复中暴露 Token**。
+3. GitHub 公开仓库：先确认当前会话具备合法 GitHub 访问权限并通过 `get_me` 核验身份；新建仓库、公开化、远程推送或修改远端配置均属于外部写操作，**每次执行都必须取得用户当次明确授权，历史对话或过往任务中的授权不延续、不构成永久授权**。取得当次明确授权后方可使用 `push_files` 或本地 `git remote` 推送；**不得在日志/回复中暴露 Token**。
 4. 若授权、网络或创建失败：保留本地提交与失败原因，明确告知"未上传成功"，不得谎称已上传。
 
 ### 阶段 F：每日自生长

@@ -1,9 +1,10 @@
 # 13 · GitHub 上的 Muse 生视频与短剧生产 Skill 核验
 
-- 版本：v1.0（2027-01-01）
+- 版本：v1.1（2027-01-01，随 1.3.8 完成 MIT 许可全文对齐、当次授权口径修订与周期表述清理）
 - 主题：核验 GitHub 公开仓库中与 Muse 生视频、Muse 短剧/动画生产、Muse 账号任务协作相关的 Skill。
 - 证据等级：A 为 Meta 官方文档/新闻稿/条款；B 为 GitHub 仓库 LICENSE、README、SKILL.md、脚本源码等可直接读取的一手材料；C 为第三方文章、教程、应用商店或媒体转述；X 为未取得。
-- 价格口径：用户已要求删除 Meta 官方模型 API 按秒计费、useapi.net 固定订阅费及相关 Muse 套餐/消耗数字；本文件不固化任何价格、单价、套餐金额或额度消耗比例，正式使用前以官方后台、订阅合同和实时文档为准。
+- 价格口径：按既有脱敏要求，本文件不固化 Meta 官方模型 API 按秒计费、第三方接口固定订阅费及相关套餐金额、单价或额度消耗比例；正式使用前以官方后台、订阅合同和实时文档为准。
+- 许可边界：本文件第 1.1、1.2 节包含照录或翻译自 `useapi/muse-api`（MIT）与 `sherazkhanbaloch/muse-ai-animation-skills`（MIT）的内容，相关段落不适用本仓库原创部分的 CC BY-NC-SA 4.0，而保留其原始 **MIT License**；完整版权与许可声明见文末第 6 节及根目录 `LICENSE`。
 - 重要边界：本轮核验的是“GitHub 仓库中的 Skill/脚本/工作流”，不是 Meta 官方 API 或官方 Muse Agent 能力。第三方网关、Cookie、API Token、订阅账号、额度、商用授权、地区可用性和风控均需以对应服务实时文档、合同、后台和本机实测为准。
 
 ## 0. 本轮核验结论
@@ -146,7 +147,7 @@ jq -r '.result.assets[0].assetId' job.json                                # 取�
 | `generate.sh image\|video "<prompt>" [key=value ...]` | 也支持 `replyUrl`、`replyRef`；打印任务 ID |
 | `wait-job.sh <jobid>` | 轮询直到完成，打印任务记录；失败时退出码 1 并给提示 |
 | `download.sh <job.json\|-\|assetId> [OUT_DIR] [NAME]` | 保存 `muse_<type>_<time>.<webp\|mp4>`，打印路径 |
-| `account.sh [email]` | 读取账号套餐和周用量；不传 email 时读取最近使用账号 |
+| `account.sh [email]` | 读取账号当前周期额度状态（具体周期与口径以后台及实时文档为准）；不传 email 时读取最近使用账号 |
 
 完整选项：<https://useapi.net/docs/api-muse-v1>。
 
@@ -464,7 +465,7 @@ description: Direct dialogue, narration, character voices, lip-sync preparation,
 - 记录选定配音片段 ID 和审查来源：Agent 审查或用户明确批准；
 - 用温暖、干声、轻气声、审慎等描述，不复制名人；
 - 跨场景复用同一已批准声音设置；大批次前渲染代表句，检查身份漂移、语言处理和伪影；
-- 已授权选择不重复请求批准。
+- 同一已获用户当次确认的创意选择在本次任务内不重复请求批准；涉及新费用、外部写操作或跨任务复用须重新取得用户当次明确授权。
 
 对白与旁白：
 
@@ -480,7 +481,7 @@ description: Direct dialogue, narration, character voices, lip-sync preparation,
 对白超时修复顺序：
 
 1. 调整交付或停顿，不扭曲角色；
-2. 若编辑已授权，做忠实缩短台词；
+2. 若编辑已取得用户当次明确授权，做忠实缩短台词；
 3. 向导演请求镜头时长或剪辑改变，并给出精确帧差；
 4. 重新录制或生成台词；避免仅为猜测时长而明显压缩语速；
 5. 不得截断最后音节或删除故事节拍来隐藏时间问题。
@@ -734,7 +735,7 @@ description: Create animation style bibles, consistent character designs, expres
 
 ## 3. 可直接吸收到本 Skill 的机制
 
-以下只借鉴流程、字段和检查点，不复制第三方代码、提示词、模板、示例数据或素材。
+本节仅抽象提炼流程、字段和检查点，不新增复制第三方代码、提示词、模板、示例数据或素材。（注：上文第 1.1、1.2 节照录/翻译自上游 MIT 仓库的段落均独立遵循各自 MIT License，完整许可全文见文末第 6 节。）
 
 ### 3.1 单集生产的角色契约
 
@@ -845,3 +846,59 @@ description: Create animation style bibles, consistent character designs, expres
 11. `sherazkhanbaloch/muse-ai-animation-skills` 的 `LICENSE`：<https://github.com/sherazkhanbaloch/muse-ai-animation-skills/blob/main/LICENSE>，访问日期 2027-01-01，证据等级 B。
 12. Meta 官方 Muse Network 新闻稿：<https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/>，发布日期 2026-12-21，访问日期 2027-01-01，证据等级 A。
 13. 历史核验仓库：`Jasper1277/muse-video-replica`、`suoha888/muse-swap`、`jiajinchen211320-alt/muse-hot-dance-director`、`crisng95/flowkit`、`fgilde/MuseForge`、`masonmosen/muse-video-prompt-skill`、`queelius/muse`、`vargHQ/skills`、`davidway969-jpg/muse-studio-cloud`、`mossen/muse-skills`；本轮未重新读取，引用前需复核。
+
+## 6. 第三方开源许可声明全文（MIT）
+
+以下两份完整版权与许可声明对应本文件第 1.1、1.2 节中照录或翻译的上游仓库内容（与根目录 `LICENSE` 保持一致）。相关段落适用 MIT License，**不受本仓库原创部分 CC BY-NC-SA 4.0 条款限制或重许可**。
+
+### 6.1 `useapi/muse-api`（<https://github.com/useapi/muse-api>）
+
+```text
+MIT License
+
+Copyright (c) 2026 useapi.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 6.2 `sherazkhanbaloch/muse-ai-animation-skills`（<https://github.com/sherazkhanbaloch/muse-ai-animation-skills>）
+
+```text
+MIT License
+
+Copyright (c) 2026 sherazkhanbaloch and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

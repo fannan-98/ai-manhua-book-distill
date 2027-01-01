@@ -1,5 +1,33 @@
 # Skill 变更记录
 
+## 1.3.8 — 2027-01-01
+
+### 变更类型
+
+PATCH（本地 P0 修复候选版）：补齐缺失文件骨架、移除写死授权、对齐 MIT/CC 许可声明、完成价格与周期表述脱敏清理。**未推送 GitHub，未新建公开仓库。**
+
+### 本次修复（P0 四件）
+
+1. **补齐缺失文件**：
+   - 在本机 Obsidian Vault（`D:\LLMWiki知识库`）、豆包工作数据目录及项目目录按文件名搜索后，未找到原稿。
+   - 依据 `SKILL.md`、`CHANGELOG.md` 与 `references/13-github-muse-video-skills.md` 上下文重建以下文件，并在文件头明确标注「重建待Fan核，非原文」：`references/01–12`、`templates/book-entry.md`、`scripts/build_index.py`、`scripts/validate_vault.py`、`scripts/secret_scan.py`。
+   - 补齐根目录 `README.md`（用途、安装、依赖、快速校验、安全与授权边界、Vault 数据层单独存放说明）、`LICENSE`（区分原创 CC BY-NC-SA 4.0 与第三方 MIT 许可）与 `.gitignore`。
+   - 三个 Python 校验脚本均为纯标准库实现，并已实测跑通（见本机交付物 `diff清单-1.3.8.md`）。
+2. **删写死授权，统一当次授权口径**：
+   - `SKILL.md` 阶段 E.3 删除原有写死的历史任务授权括号说明，改为「外部写操作每次都要用户当次明确授权，历史授权不延续、不构成永久授权」。
+   - 全文逐条检查并收紧 `SKILL.md`、`references/13`、`CHANGELOG.md` 1.3.1 中可能被读作永久授权或模糊延续授权的「已确认/已授权」表述。
+3. **许可声明统一**：
+   - `SKILL.md` frontmatter `license`、正文开源机制说明、`references/13` 第 3 节与根目录 `LICENSE` 对齐，消除「只借鉴机制不复制」与 `references/13` 第 1.1/1.2 节实际照录/翻译内容之间的自相矛盾。
+   - 在根目录 `LICENSE` 及 `references/13` 第 6 节补全 `useapi/muse-api`（`Copyright (c) 2026 useapi.net`）与 `sherazkhanbaloch/muse-ai-animation-skills`（`Copyright (c) 2026 sherazkhanbaloch and contributors`）完整 MIT 版权与许可全文。
+4. **价格与额度表述彻底清理**：
+   - `references/13` §1.1.6 `account.sh` 的按周计费/额度表述改为「当前周期额度状态（具体周期与口径以后台及实时文档为准）」。
+   - `CHANGELOG.md` 1.3.7 反向复述的具体价格数字、按秒/图片单价、月费、套餐枚举值与具体额度字段示例已脱敏移除，并注明脱敏范围。
+
+### 验证与交付状态
+
+- 仅在本地工作副本 `D:\skill-fix-1.3.8\repo` 修改，原版未动，**未 push GitHub**。
+- 待 Fan 审阅 `D:\skill-fix-1.3.8\diff清单-1.3.8.md` 并核对标注「重建待Fan核，非原文」的文件。
+
 ## 1.3.7 — 2027-01-01
 
 ### 变更类型
@@ -8,15 +36,17 @@ PATCH：按用户明确要求，删除 Muse 相关价格与计费数字。
 
 ### 变更原因
 
-用户引用“Meta 官方模型 API：按秒计费，Muse Video 2 约 $0.08/秒；10 秒输出约 $0.80，输入视频也可能计费；图片约 $0.01/张”和“useapi.net 第三方接口：$15/月固定费”两条说明，并明确要求“这俩删了”。
+用户引用了 Meta 官方模型 API 按秒/图片单价说明及第三方接口月费说明（具体金额与计费数字已在 `1.3.8` 脱敏移除，不再保留原文），并明确要求删除。
 
 ### 删除内容
 
-- `references/13-github-muse-video-skills.md` 中 Meta 官方模型 API 按秒计费、图片单价、10 秒/30 秒输出费用等数字。
-- `references/13-github-muse-video-skills.md` 中 useapi.net 固定订阅费、Muse Power/Maximum 月费、免费套餐具体消耗百分比和估计视频秒数等价格/额度数字。
-- `references/13-github-muse-video-skills.md` 中 varg 候选仓库的约 `$0.08/秒` 计费数字。
-- `references/13-github-muse-video-skills.md` 中 `HATCH_FREE`、`percentUsed`、`resetsAt` 等具体字段示例和“周度额度”的周期表述，改为不固化字段名、周期和消耗比例；仅保留“可读取套餐层级、已用比例、重置时间等状态”的能力描述。
+- `references/13-github-muse-video-skills.md` 中 Meta 官方模型 API 按秒计费、图片单价、长短视频输出费用等数字。
+- `references/13-github-muse-video-skills.md` 中 useapi.net 固定订阅费、Muse 付费套餐月费、免费套餐具体消耗百分比和估计视频秒数等价格/额度数字。
+- `references/13-github-muse-video-skills.md` 中 varg 候选仓库的具体按秒计费数字。
+- `references/13-github-muse-video-skills.md` 中具体套餐枚举值、额度字段示例与周期性额度表述，改为不固化字段名、周期和消耗比例；仅保留“可读取套餐层级、已用比例、重置时间等状态”的能力描述。
 - `SKILL.md` 中“接口/额度/价格口径”的固化表述，改为只记录接口与额度状态；价格、套餐和计费以官方后台、订阅合同及实时文档为准。
+
+> 脱敏说明（`1.3.8` 补充）：脱敏范围仅限具体货币金额、按秒/按图/按月单价、具体套餐枚举值、具体额度字段名示例与按周计量的周期表述；通用合规提醒（如“以官方后台、订阅合同及实时文档为准”）与历史模块流程描述保留不变。
 
 ### 保留内容
 
@@ -269,21 +299,21 @@ PATCH：把 1–121 历史编号多 Agent 补抓、进度口径审计和第三�
 
 ### 变更类型
 
-PATCH：把用户已确认可用的四项 GitHub 相似 Skill 机制固化为默认执行方法，并补充落地位置、许可证和使用边界。
+PATCH：把此前评审采纳的四项 GitHub 相似 Skill 机制固化为默认方法论参考（仅限流程借鉴，不构成外部写操作永久授权），并补充落地位置、许可证和使用边界。
 
 ### 变更原因
 
-用户在查看对标结果后明确回复“可用”。此前 `1.3.0` 已记录四个仓库的许可证、已读文件和可借鉴机制，但没有单独形成“用户已确认采用”的机制清单，也没有在 `SKILL.md` 中直接标明默认执行口径。
+用户在查看对标结果后曾回复“可用”（仅指方法论采纳，不构成跨任务永久授权）。此前 `1.3.0` 已记录四个仓库的许可证、已读文件和可借鉴机制，但没有单独形成采纳清单，也没有在 `SKILL.md` 中直接标明默认执行口径。
 
 ### 新增内容
 
-- 在 `references/10-four-modules.md` 新增 `6.0 用户确认可用的机制清单`：
+- 在 `references/10-four-modules.md` 新增 `6.0 方法论采纳清单`：
   - `alchaincyf/darwin-skill`（MIT）：评估、实跑、盲评、保留/回滚、人类确认；
   - `eternityspring/shuohao-skills`（Apache-2.0）：剧本/分镜/提示词拆分、节拍对账、生成批次；
   - `zenstory-ai/drama-skills`（MIT）：确认码、参数指纹、任务 ID、断点续跑、审核处理；
   - `UnderleveledBuilder/awesome-short-drama-skills`（CC0-1.0）：分类索引、许可证标注、人工核对与未实测区分。
 - 为每项机制写明落地章节、执行顺序和禁止照搬范围。
-- 更新 `SKILL.md`：版本升至 `1.3.1`，在四大模块说明后增加“已确认可用机制”摘要。
+- 更新 `SKILL.md`：版本升至 `1.3.1`，在四大模块说明后增加方法论采纳机制摘要。
 
 ### 许可证与版权边界
 

@@ -1,0 +1,85 @@
+# License Notice — ai-manhua-book-distill
+
+This repository contains two categories of material governed by different licenses. Please read each section carefully before redistributing or adapting this repository.
+
+---
+
+## 1. Original Content: CC BY-NC-SA 4.0
+
+Unless otherwise noted below, all original methodology documents, workflows, schemas, templates, and scripts authored for `ai-manhua-book-distill` (Copyright (c) 2027 樊楠) are licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
+
+- Summary & canonical legal text: <https://creativecommons.org/licenses/by-nc-sa/4.0/>
+- Scope: applies **only** to original content created in this Skill repository.
+- Exclusions:
+  1. Third-party verbatim or translated excerpts explicitly attributed in Section 2 below remain under their original **MIT License** terms.
+  2. Referenced third-party books, web pages, platform rules, judicial cases, posters, and video transcripts remain the property of their respective copyright holders and are not relicensed by this repository.
+  3. Reconstructed skeleton files marked `重建待Fan核，非原文` are provided for structural completeness and pending verification by the repository owner.
+
+---
+
+## 2. Third-Party MIT-Licensed Content (References)
+
+`skills/ai-manhua-book-distill/references/13-github-muse-video-skills.md` contains verbatim excerpts, CLI/prompt examples, and faithful translated summaries from the following upstream repositories. Those portions are **NOT** covered by CC BY-NC-SA 4.0 and remain governed by their original MIT Licenses:
+
+### 2.1 `useapi/muse-api` (<https://github.com/useapi/muse-api>)
+
+```text
+MIT License
+
+Copyright (c) 2026 useapi.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 2.2 `sherazkhanbaloch/muse-ai-animation-skills` (<https://github.com/sherazkhanbaloch/muse-ai-animation-skills>)
+
+```text
+MIT License
+
+Copyright (c) 2026 sherazkhanbaloch and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 3. Methodology-Only References (No Code/Text Copied)
+
+The following repositories are referenced solely for workflow concepts, field taxonomy, and compliance checklists (no upstream code, prompts, scripts, or datasets are copied):
+
+- `alchaincyf/darwin-skill` (MIT — Copyright (c) 2026 alchaincyf (花叔))
+- `eternityspring/shuohao-skills` (Apache-2.0)
+- `zenstory-ai/drama-skills` (MIT — Copyright (c) 2026 drama-skills contributors)
+- `UnderleveledBuilder/awesome-short-drama-skills` (CC0-1.0)
