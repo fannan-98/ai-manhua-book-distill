@@ -1,8 +1,8 @@
 ---
 name: ai-manhua-book-distill
-version: 1.3.8
-updated: 2027-01-01
-description: 按每日巡检、书目蒸馏、短剧生产、Skill 进化四大模块运行；合法检索并完整保留 AI 漫剧/AIGC 动画资料、平台合规、第三方视频账号蒸馏、工具实测与营销核验，支持多 Agent 并行补抓、逐号证据合并、制作包落盘、CSV/JSON 结构校验、缺口合并、旧稿恢复、即梦本地 Agent 操作剪映粗剪、Muse Network/Shared Spaces 与多账号任务队列协作、GitHub Muse 生视频 Skill/第三方 API 核验和进度口径审计，维护 Obsidian 知识库、来源清单、缺口报告、短剧生产台账、测试集和可复跑校验脚本。
+version: 1.3.9
+updated: 2027-01-02
+description: 按每日巡检、书目蒸馏、短剧生产、Skill 进化四大模块运行；合法检索并完整保留 AI 漫剧/AIGC 动画资料、平台合规、第三方视频账号蒸馏、工具实测与营销核验，支持多 Agent 并行补抓、逐号证据合并、制作包落盘、CSV/JSON 结构校验、缺口合并、旧稿恢复、即梦本地 Agent 操作剪映粗剪、Muse Network/Shared Spaces 与多账号任务队列协作、无限画布 DAG 整剧摊图与单镜头重跑/A-B 分支、BYOK 官方视频 API 接入、GitHub Muse 生视频 Skill/第三方 API 核验和进度口径审计，维护 Obsidian 知识库、来源清单、缺口报告、短剧生产台账、测试集和可复跑校验脚本。
 author: 樊楠（个人知识库）
 license: CC BY-NC-SA 4.0（仅指本 Skill 原创方法、模板与脚本；references/13 中照录/翻译的第三方段落保留上游 MIT 许可；被引用的图书/网页内容版权归原权利人）
 tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-compliance, git]
@@ -66,6 +66,8 @@ tags: [obsidian, knowledge-base, book-distillation, ai-comic, aigc, copyright-co
 当用户要求用即梦 PC 桌面端本地 Agent、语音/文字指令操作剪映做粗剪时，按 `references/11-jimeng-local-agent-jianying.md` 执行：先确认即梦「本地」模式、「＋→操作电脑」、Windows 窗口/显示器授权或 macOS 辅助功能/屏幕录制权限；先做低风险测试，再按分镜、剧本、字幕、配音和素材清单执行。删除、覆盖、导出到目录外、发布、购买、付款、发送消息、账号授权和合同操作必须人工确认；不得把第三方演示、搜索摘要或模型记忆当成所有版本、账号和素材均可用的官方保证。
 
 当用户要求“Muse 无限画布/多个号一起完成一集”时，按 `references/12-muse-network-multi-account-canvas.md` 执行：先区分 Meta Muse Network/Shared Spaces、第三方 Muse 思维画布、短剧节点画布和 GitHub/邮件/文件任务队列，不得把“多账号实时同画布生成整集”写成已验证官方能力。主控负责剧本、资产、分镜、任务台账、版本哈希、费用、审核和合并；执行账号只领取明确任务并回传产物、供应商任务 ID、费用和错误。共享空间或互联权限默认最小化，付费、发布、删除、覆盖、外发、账号授权、合同和收益结算仍需人工确认。
+
+当用户要求用无限画布组织整集/整部剧生产（分镜、出图、视频、口型、合成摊在一张画布上，单镜头重跑或 A/B 分支）时，按 `references/14-infinite-canvas-dag-production.md` 执行：画布按 DAG 节点组织（剧本拆解→分镜/关键帧→出图→视频节点→口型同步→FFmpeg 合成），上游角色/场景/风格设定喂下游镜头，节点即任务台账（参数指纹、供应商任务 ID、费用、状态、版本哈希）；单镜头不满意只重跑该节点并保留旧版，A/B 分支并行候选、质检选一合入。BYOK 只接官方视频 API，接口须声明 video 能力（见 references/14 第 3 节），多账号池化/叠号转接口等非官方路线不用；「零成本」说法不成立，预算按节点逐项计费并计入重跑倍数，开跑前设硬顶、先单镜头最小闭环核账。
 
 当用户询问 GitHub 上是否有 Muse 生视频 Skill、第三方 Muse API、Muse 动画/短剧角色 Skill 或可接入多账号生产的工具时，按 `references/13-github-muse-video-skills.md` 执行：逐仓库记录 LICENSE、已读文件、访问日期、证据等级、实际能力、接口/额度状态、账号与版权风险、未实测项和来源 URL。按既有脱敏要求，本 Skill 不固化 Meta 官方模型 API 按秒计费、第三方接口固定订阅费及相关套餐/消耗价格数字；需要时只提示以官方后台、订阅合同和实时文档为准。`useapi/muse-api` 是第三方 REST/MCP 调用用户绑定 Muse 订阅的实现，不是 Meta 官方 API；`sherazkhanbaloch/muse-ai-animation-skills` 是导演、编剧、视觉开发、分镜、动画、声音、剪辑等角色流程，不是自动生成器。不得把第三方 Cookie、Token、账号绑定、付费、发布、删除或外发操作写成可自动执行；真实调用前必须取得用户当次明确授权并重新核验最新文档。
 
@@ -176,5 +178,6 @@ Obsidian 中使用：把 `<VAULT_ROOT>` 作为 Vault 打开；`00_索引/总索�
 - `references/11-jimeng-local-agent-jianying.md`：即梦 PC 桌面端本地 Agent 操作剪映的权限、安全确认门、粗剪指令、《灶边人间》/玄幻项目专用模板、验收和失败回退。
 - `references/12-muse-network-multi-account-canvas.md`：Muse Network/Shared Spaces、多账号任务队列、无限画布证据分层、一集短剧的主控/编剧/资产/分镜/生成/配音/质检分工、并发防覆盖、最小测试和未取得项。
 - `references/13-github-muse-video-skills.md`：GitHub 上 Muse 生视频、第三方 API、Muse 动画/短剧角色 Skill 的许可证、已读文件、能力边界、额度/错误码、多账号隔离、任务恢复、帧级生产契约和未取得项。
+- `references/14-infinite-canvas-dag-production.md`：无限画布 DAG 生产思路（整剧摊图、节点台账、单镜头重跑、A/B 分支、BYOK 官方视频 API 接入条件、成本口径与零成本警示、与 references/12 的分工、未实测项）。
 - `templates/`：书目、来源日志、缺口报告、索引表、合规清单模板。
 - `scripts/`：索引构建、结构校验、敏感信息扫描（纯 Python 标准库，无外部依赖）。

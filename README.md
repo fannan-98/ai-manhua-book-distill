@@ -1,6 +1,6 @@
 # ai-manhua-book-distill
 
-> **版本**：`1.3.8`（2027-01-01，本地 P0 修复候选版，尚未推送远端）
+> **版本**：`1.3.9`（2027-01-02，本地新增无限画布 DAG 生产思路，尚未推送远端）
 
 `ai-manhua-book-distill` 是一个面向 **AI 漫剧 / AIGC 动画创作知识库与短剧生产工作流** 的 Agent Skill，按四大模块运行：**每日巡检、书目蒸馏、短剧生产、Skill 进化**。它用于把合法公开的图书元数据/目录/试读、平台合规规则、司法案例、第三方视频账号/营销材料以及工具实测记录整理为可审计的 Markdown 知识库，并提供基于 Python 标准库的索引生成、结构校验和敏感信息扫描脚本。
 
@@ -16,7 +16,7 @@
 └── skills/
     └── ai-manhua-book-distill/
         ├── SKILL.md                         # Skill 主入口说明与红线/工作流定义
-        ├── CHANGELOG.md                     # 版本变更记录（1.0.0 – 1.3.8）
+        ├── CHANGELOG.md                     # 版本变更记录（1.0.0 – 1.3.9）
         ├── references/
         │   ├── 01-legal-boundaries.md       # [重建待Fan核] 版权与访问边界
         │   ├── 02-source-evaluation.md      # [重建待Fan核] 来源分级与引用格式
@@ -30,7 +30,8 @@
         │   ├── 10-four-modules.md           # [重建待Fan核] 四大模块总控与确认门
         │   ├── 11-jimeng-local-agent-jianying.md     # [重建待Fan核] 即梦本地 Agent 操作剪映
         │   ├── 12-muse-network-multi-account-canvas.md # [重建待Fan核] Muse 多账号协作
-        │   └── 13-github-muse-video-skills.md        # GitHub Muse 视频/角色 Skill 核验（含 MIT 声明）
+        │   ├── 13-github-muse-video-skills.md        # GitHub Muse 视频/角色 Skill 核验（含 MIT 声明）
+        │   └── 14-infinite-canvas-dag-production.md    # 无限画布 DAG 生产思路（整剧摊图/单镜重跑/BYOK 官方 API）
         ├── templates/
         │   └── book-entry.md                # [重建待Fan核] 书目蒸馏 Markdown 模板
         └── scripts/
